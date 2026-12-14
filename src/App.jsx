@@ -1,5 +1,16 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import './index.css'
+
+const videoDetails = {
+  'gpsh-construction-office.mp4': { title: '從工程現場到智慧辦公室', label: '主打影片', poster: '/media/video-posters/construction.webp', description: '從施工與展開，看到翼展屋作為智慧辦公空間的應用。' },
+  'gpsh-wingspan-brand.mp4': { title: 'GPSH 翼展屋｜10 秒形象短片', label: '形象短片', poster: '/media/video-posters/brand.webp', description: '用十秒快速認識翼展屋的木紋外觀與展開型態。' },
+  '10尺双翼.mp4': { title: '10 呎雙翼｜外觀與展開', label: '實景展示', poster: '/media/video-posters/wings.webp', description: '看雙翼展開後的屋體外觀。' },
+  '10尺内部视频.mp4': { title: '10 呎翼展屋｜室內導覽', label: '實景展示', poster: '/media/video-posters/interior.webp', description: '走進室內，看看實際空間與動線。' },
+  '10尺双翼金属雕花板.mp4': { title: '10 呎雙翼｜金屬雕花外牆', label: '細節展示', poster: '/media/video-posters/wall.webp', description: '近看翼展結構與金屬雕花外牆。' },
+  'house-video.mp4': { title: '從工廠製造到現場部署', label: '施工紀錄', poster: '/media/video-posters/deployment.webp', description: '看模組化生產與現場部署的過程。' },
+}
+const videoOrder = Object.keys(videoDetails)
+const videoFile = (src) => decodeURIComponent(src.slice(src.lastIndexOf('/') + 1))
 
 export default function App() {
 
@@ -73,7 +84,7 @@ export default function App() {
     exterior: Array.from({ length: 16 }, (_, i) => `/ext-${i + 1}.png`),
     interior: Array.from({ length: 5 }, (_, i) => `/int-${i + 1}.png`),
     floor2: Array.from({ length: 6 }, (_, i) => `/floor2-${i + 1}.png`),
-    videos: ['/house-video.mp4']
+    videos: ['/media/videos/gpsh-construction-office.mp4', '/media/videos/gpsh-wingspan-brand.mp4', '/house-video.mp4']
   }
 
   /* ====================================
@@ -92,6 +103,26 @@ export default function App() {
   // 控制案例藝廊切換的分頁狀態
   const [activeTab, setActiveTab] = useState('exterior')
   const [mediaLibrary, setMediaLibrary] = useState(fallbackMedia)
+  const [selectedVideo, setSelectedVideo] = useState(null)
+  const videoPlayer = useRef(null)
+  const showVideo = (src, event) => {
+    setSelectedVideo(src)
+    if (event.detail > 0 && window.matchMedia('(max-width: 1023px)').matches) {
+      videoPlayer.current?.scrollIntoView({ block: 'start' })
+    }
+  }
+  const videos = useMemo(() => {
+    const rank = (src) => {
+      const i = videoOrder.indexOf(videoFile(src))
+      return i === -1 ? videoOrder.length : i
+    }
+    return [...new Set(mediaLibrary.videos)].sort((a, b) => rank(a) - rank(b)).map((src) => {
+      const name = videoFile(src)
+      return { src, ...(videoDetails[name] || { title: name.replace(/\.[^.]+$/, ''), label: '產品影片', poster: '/house-main.png' }) }
+    })
+  }, [mediaLibrary.videos])
+  const activeVideo = videos.find((video) => video.src === selectedVideo) || videos[0]
+
 
   useEffect(() => {
     fetch(`/media-manifest.json?v=${Date.now()}`)
@@ -203,12 +234,13 @@ NT$ ${totalPrice.toLocaleString()} 元
       {/* HEADER */}
       <header className="sticky top-0 z-50 bg-black/70 backdrop-blur-xl border-b border-zinc-900">
         <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-          <div className="text-2xl font-black tracking-widest">
+          <div className="text-base sm:text-2xl font-black tracking-widest">
             GPSH<span className="text-green-500 ml-2">SMART HOUSE</span>
           </div>
           <div className="flex items-center gap-3">
+            <a href="#videos" className="text-sm text-zinc-300 hover:text-white transition">影片</a>
             <a href="#gallery" className="hidden md:block text-sm text-zinc-400 hover:text-white transition">案例展示</a>
-            <a href={lineUrl} target="_blank" rel="noreferrer" className="bg-green-500 text-black px-5 py-3 rounded-xl font-bold hover:scale-105 transition text-sm">LINE 顧問</a>
+            <a href={lineUrl} target="_blank" rel="noreferrer" className="bg-green-500 text-black whitespace-nowrap px-3 sm:px-5 py-3 rounded-xl font-bold hover:scale-105 transition text-sm">LINE 顧問</a>
           </div>
         </div>
       </header>
@@ -231,9 +263,10 @@ NT$ ${totalPrice.toLocaleString()} 元
               <a href="#configurator" className="bg-white text-black px-8 py-4 rounded-2xl font-bold hover:scale-105 transition">
                 開始選定配置
               </a>
-              <a href="#investment" className="border border-zinc-700 px-8 py-4 rounded-2xl hover:bg-zinc-900 transition">
-                投資方案
+              <a href="#videos" className="border border-zinc-700 px-8 py-4 rounded-2xl hover:bg-zinc-900 transition">
+                看翼展屋影片
               </a>
+              <a href="#investment" className="px-4 py-4 text-zinc-400 hover:text-white transition">投資方案</a>
             </div>
           </div>
           <div className="relative">
@@ -245,35 +278,41 @@ NT$ ${totalPrice.toLocaleString()} 元
         </div>
       </section>
 
-      {/* LATEST VIDEOS */}
-      {mediaLibrary.videos.length > 1 && (
-        <section className="border-b border-zinc-900">
-          <div className="max-w-7xl mx-auto px-6 py-20">
-            <div className="mb-10">
-              <h2 className="text-3xl font-black mb-2">最新影片</h2>
-              <p className="text-zinc-500 text-sm">翼展屋最新實景、施工與產品展示。</p>
+      {/* VIDEO SHOWCASE */}
+      {activeVideo && (
+        <section id="videos" aria-labelledby="videos-title" className="border-b border-zinc-900 scroll-mt-24">
+          <div className="max-w-7xl mx-auto px-6 py-16 lg:py-24">
+            <div className="mb-8">
+              <p className="text-xs font-bold tracking-[0.24em] text-green-400 mb-3">GPSH IN MOTION</p>
+              <h2 id="videos-title" className="text-3xl sm:text-4xl font-black mb-3">翼展屋影片專區</h2>
+              <p className="text-zinc-400">從工廠、展開到室內，挑一支影片看翼展屋如何落地。</p>
             </div>
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-              {mediaLibrary.videos.slice(1).map((src, index) => (
-                <video key={src} src={src} controls playsInline preload="metadata" className="w-full aspect-video object-cover rounded-2xl border border-zinc-800 bg-zinc-950" aria-label={`GPSH 最新影片 ${index + 1}`} />
-              ))}
+            <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+              <figure ref={videoPlayer} className="scroll-mt-24 overflow-hidden rounded-3xl border border-zinc-800 bg-zinc-900/40">
+                <video key={activeVideo.src} src={activeVideo.src} poster={activeVideo.poster} controls playsInline preload="none" aria-label={activeVideo.title} className="block w-full aspect-video bg-zinc-950 object-contain" />
+                <figcaption className="p-4 sm:p-6" aria-live="polite">
+                  <p className="text-xs font-bold text-green-400 mb-2">{activeVideo.label}</p>
+                  <h3 className="text-xl sm:text-2xl font-black">{activeVideo.title}</h3>
+                  {activeVideo.description && <p className="text-zinc-400 mt-2">{activeVideo.description}</p>}
+                </figcaption>
+              </figure>
+              <ul aria-label="選擇翼展屋影片" className="grid gap-2 sm:grid-cols-2 lg:grid-cols-1">
+                {videos.map((video) => (
+                  <li key={video.src}>
+                    <button type="button" onClick={(event) => showVideo(video.src, event)} aria-pressed={video.src === activeVideo.src} className={`flex w-full h-full min-h-[76px] items-center gap-3 rounded-xl border p-2 text-left transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-green-400 ${video.src === activeVideo.src ? 'border-green-500/60 bg-green-500/10' : 'border-zinc-800 bg-zinc-900/40 hover:border-zinc-600'}`}>
+                      <img src={video.poster} alt="" loading="lazy" className="h-14 w-24 shrink-0 rounded-lg bg-zinc-950 object-contain" />
+                      <span className="min-w-0">
+                        <span className="block text-xs text-green-400">{video.label}</span>
+                        <span className="block break-words text-sm font-bold mt-1">{video.title}</span>
+                      </span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </section>
       )}
-
-      {/* VIDEO */}
-      <section className="border-b border-zinc-900">
-        <div className="max-w-7xl mx-auto px-6 py-24 grid lg:grid-cols-2 gap-16 items-center">
-          <div>
-            <h2 className="text-4xl font-black mb-8">工廠製造<br />到現場部署</h2>
-            <p className="text-zinc-400 leading-relaxed">模組化生產，快速現場展開。</p>
-          </div>
-          <div className="relative aspect-[9/16] max-w-[340px] mx-auto rounded-[32px] overflow-hidden border border-zinc-800 shadow-2xl bg-zinc-950">
-            <video className="w-full h-full object-cover cursor-pointer" src={mediaLibrary.videos[0]} poster="/house-main.png" controls playsInline loop />
-          </div>
-        </div>
-      </section>
 
       {/* FEATURES */}
       <section className="max-w-7xl mx-auto px-6 py-24 border-b border-zinc-900">
