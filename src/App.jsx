@@ -80,12 +80,13 @@ export default function App() {
      2. STATE MANAGEMENT (狀態管理)
   ====================================== */
 
-  const [activeProduct, setActiveProduct] = useState(products[0]) 
+  const defaultProduct = products[0]
+  const [activeProduct, setActiveProduct] = useState(defaultProduct)
   const [selectedOptions, setSelectedOptions] = useState({})
   
-  const currentFloorPlans = productOptions.floorPlans[activeProduct?.id || '20ft'] || []
+  const currentFloorPlans = productOptions.floorPlans[activeProduct.id] || []
 
-  const [selectedPlan, setSelectedPlan] = useState(productOptions.floorPlans['20ft'][0])
+  const [selectedPlan, setSelectedPlan] = useState(() => productOptions.floorPlans[defaultProduct.id]?.[0] ?? null)
   const [selectedDoor, setSelectedDoor] = useState(productOptions.entranceDoors[0])
 
   // 控制案例藝廊切換的分頁狀態
