@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import './index.css'
 
 const videoDetails = {
+  'gpsh-ep01-10ft.mp4': { title: '10 呎雙翼翼展屋｜30 秒實拍導覽', label: '實拍導覽', poster: '/media/video-posters/gpsh-ep01-10ft.webp', description: '從金屬雕花外牆走進屋內，快速看完整體格局、採光與衛浴。' },
   'gpsh-construction-office.mp4': { title: '從工程現場到智慧辦公室', label: '主打影片', poster: '/media/video-posters/construction.webp', description: '從施工與展開，看到翼展屋作為智慧辦公空間的應用。' },
   'gpsh-wingspan-brand.mp4': { title: 'GPSH 翼展屋｜10 秒形象短片', label: '形象短片', poster: '/media/video-posters/brand.webp', description: '用十秒快速認識翼展屋的木紋外觀與展開型態。' },
   '10尺双翼.mp4': { title: '10 呎雙翼｜外觀與展開', label: '實景展示', poster: '/media/video-posters/wings.webp', description: '看雙翼展開後的屋體外觀。' },
@@ -84,7 +85,7 @@ export default function App() {
     exterior: Array.from({ length: 16 }, (_, i) => `/ext-${i + 1}.png`),
     interior: Array.from({ length: 5 }, (_, i) => `/int-${i + 1}.png`),
     floor2: Array.from({ length: 6 }, (_, i) => `/floor2-${i + 1}.png`),
-    videos: ['/media/videos/gpsh-construction-office.mp4', '/media/videos/gpsh-wingspan-brand.mp4', '/house-video.mp4']
+    videos: ['/media/videos/gpsh-ep01-10ft.mp4', '/media/videos/gpsh-construction-office.mp4', '/media/videos/gpsh-wingspan-brand.mp4', '/house-video.mp4']
   }
 
   /* ====================================
