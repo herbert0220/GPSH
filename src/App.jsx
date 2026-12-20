@@ -267,6 +267,9 @@ NT$ ${totalPrice.toLocaleString()} 元
               <a href="#videos" className="border border-zinc-700 px-8 py-4 rounded-2xl hover:bg-zinc-900 transition">
                 看翼展屋影片
               </a>
+              <a href="#rental" className="border border-green-500/60 px-8 py-4 rounded-2xl font-bold text-green-300 hover:bg-green-950/40 transition">
+                20 呎租賃方案
+              </a>
               <a href="#investment" className="px-4 py-4 text-zinc-400 hover:text-white transition">投資方案</a>
             </div>
           </div>
@@ -517,6 +520,45 @@ NT$ ${totalPrice.toLocaleString()} 元
             </div>
           </div>
 
+        </div>
+      </section>
+
+      {/* RENTAL */}
+      <section id="rental" aria-labelledby="rental-title" className="scroll-mt-24 max-w-7xl mx-auto px-6 py-16 sm:py-24 border-b border-zinc-900">
+        <div className="rounded-3xl border border-green-900 bg-gradient-to-br from-green-950/50 to-zinc-950 p-6 sm:p-12">
+          <div className="grid gap-8 lg:grid-cols-2 lg:items-end">
+            <div>
+              <p className="text-sm font-bold tracking-widest text-green-300 mb-3">GPSH 租賃合作</p>
+              <h2 id="rental-title" className="text-3xl sm:text-5xl font-black leading-tight">20 呎智能貨櫃屋</h2>
+              <p className="mt-4 text-zinc-300">租期可選 1 年、2 年或 3 年，最短 1 年。</p>
+            </div>
+            <div className="lg:text-right">
+              <p className="text-green-300 font-black text-3xl sm:text-5xl">NT$ 15,000<span className="text-base font-medium">／月</span></p>
+              <p className="mt-2 text-zinc-300">每 3 個月繳一次租金，每期 NT$ 45,000</p>
+            </div>
+          </div>
+          <dl className="mt-8 grid gap-3 sm:grid-cols-3">
+            {[1, 2, 3].map((years) => (
+              <div key={years} className="rounded-2xl border border-zinc-800 bg-black/30 p-4">
+                <dt className="text-sm text-zinc-300">{years} 年合約</dt>
+                <dd className="mt-1 font-bold">NT$ {(years * 12 * 15000).toLocaleString('en-US')}</dd>
+                <dd className="text-xs text-zinc-400">租金合計，不含押金及買回價</dd>
+              </div>
+            ))}
+          </dl>
+          <div className="mt-6 grid gap-4 sm:grid-cols-2">
+            <div className="rounded-2xl border border-zinc-800 p-4">
+              <h3 className="font-bold">押金 NT$ 100,000</h3>
+            </div>
+            <div className="rounded-2xl border border-green-800/70 p-4">
+              <h3 className="font-bold text-green-300">租滿 3 年可選擇以 NT$ 100,000 買回</h3>
+              <p className="mt-1 text-sm text-zinc-300">完成買回後，屋體所有權移轉給承租客戶。</p>
+            </div>
+          </div>
+          <p className="mt-5 text-sm text-zinc-400">押金結算、買回及交付細節以正式合約為準。</p>
+          <a href={lineUrl} target="_blank" rel="noreferrer" className="inline-flex mt-6 bg-green-500 text-black px-6 py-3 rounded-xl font-bold hover:bg-green-400 transition">
+            LINE 洽詢租賃方案
+          </a>
         </div>
       </section>
 
