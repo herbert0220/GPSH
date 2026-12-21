@@ -1,0 +1,22 @@
+/* Static discovery pages and homepage bridge. */
+.gpsh-guide,.gpsh-guide-links{font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;color:#eef7ef;background:#0e1f19;line-height:1.7}
+.gpsh-guide *, .gpsh-guide-links * {box-sizing:border-box}
+body.gpsh-guide{margin:0}
+.gpsh-guide header,.gpsh-guide footer,.gpsh-guide main,.gpsh-guide-links>div{max-width:56rem;margin:auto;padding:1.3rem clamp(1.15rem,5vw,3rem)}
+.gpsh-guide header{display:flex;justify-content:space-between;gap:.75rem;border-bottom:1px solid #466154}
+.gpsh-guide header>a:first-child{font-weight:800}
+.gpsh-guide main{padding-top:clamp(2.5rem,7vw,5rem);padding-bottom:2.5rem}
+.gpsh-guide h1{font-size:clamp(1.9rem,5vw,3.55rem);line-height:1.2;margin:.4rem 0 1rem;text-wrap:balance}
+.gpsh-guide h2,.gpsh-guide-links h2{font-size:clamp(1.28rem,3vw,1.65rem);line-height:1.35}
+.gpsh-guide .eyebrow{color:#bbec91;letter-spacing:.08em;font-weight:700}
+.gpsh-guide .lead{font-size:1.18rem;color:#d5e7db;margin-bottom:2.6rem}
+.gpsh-guide section,.gpsh-guide nav{padding:1.15rem 0;border-top:1px solid #466154}
+.gpsh-guide nav a{display:block;margin:.5rem 0}
+.gpsh-guide figure{margin:0 0 2rem}.gpsh-guide img{max-width:100%;height:auto;border-radius:14px;display:block}
+.gpsh-guide figcaption{color:#cee0d4;font-size:.94rem;padding-top:.5rem}
+.gpsh-guide a,.gpsh-guide-links a{color:#c8f598;text-decoration:underline;text-underline-offset:.16em}
+.gpsh-guide a:focus-visible,.gpsh-guide-links a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.gpsh-guide-links{border-top:1px solid #466154;padding:1rem 0}
+.gpsh-guide-links h2{font-weight:750;margin:0 0 .75rem}
+.gpsh-guide-links ul{padding:0;list-style:none;display:grid;gap:.7rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr))}
+.gpsh-guide-links li a{display:block;padding:.65rem .8rem;border:1px solid #466154;border-radius:.6rem}
