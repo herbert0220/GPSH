@@ -275,8 +275,8 @@ NT$ ${totalPrice.toLocaleString()} 元
           </div>
           <div className="relative">
             <div className="absolute inset-0 blur-3xl bg-green-500/10" />
-            <div className="relative rounded-[32px] overflow-hidden border border-zinc-800 shadow-2xl aspect-video bg-zinc-900">
-              <img src="/house-main.png" alt="GPSH" className="w-full h-full object-cover" />
+            <div className="relative rounded-[32px] overflow-hidden border border-zinc-800 shadow-2xl aspect-[4/5] sm:aspect-[4/3] bg-[#06122a]">
+              <img src="/gpsh-holiday-2027-hero.png" alt="GPSH 智能屋祝福：聖誕快樂，2027 新年快樂。極光下的翼展屋與聖誕樹，節慶情境示意。" className="w-full h-full object-contain" fetchPriority="high" />
             </div>
           </div>
         </div>
